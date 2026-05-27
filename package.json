@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "verify-env": "node scripts/verify-env.js",
+    "dev": "node scripts/verify-env.js && next dev",
+    "build": "node scripts/verify-env.js && next build",
     "start": "next start",
     "lint": "next lint",
     "postinstall": "prisma generate"

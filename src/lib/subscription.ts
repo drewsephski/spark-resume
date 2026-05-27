@@ -1,6 +1,7 @@
 import { env } from "@/env";
 import { cache } from "react";
 import prisma from "./prisma";
+import { PLANS } from "./pricing";
 
 export type SubscriptionLevel = "free" | "pro" | "pro_plus";
 
@@ -16,17 +17,10 @@ export const getUserSubscriptionLevel = cache(
       return "free";
     }
 
-    if (
-      subscription.stripePriceId === env.NEXT_PUBLIC_STRIPE_PRICE_ID_PRO_MONTHLY
-    ) {
-      return "pro";
-    }
+    const plan = PLANS.find((p) => p.priceId === subscription.stripePriceId);
 
-    if (
-      subscription.stripePriceId ===
-      env.NEXT_PUBLIC_STRIPE_PRICE_ID_PRO_PLUS_MONTHLY
-    ) {
-      return "pro_plus";
+    if (plan) {
+      return plan.id as SubscriptionLevel;
     }
 
     throw new Error("Invalid subscription");
